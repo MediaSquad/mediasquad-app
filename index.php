@@ -16,6 +16,58 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
 session_start();
 
+// ------------------------------------------------------- robots + sitemap
+// Public sites are indexable and publish a sitemap; private hosts
+// (dash, bannerteam, proposals, work, default URL) stay fully disallowed.
+$publicHosts = [
+    'mediasquad.marketing'     => 'mediasquad.marketing',
+    'www.mediasquad.marketing' => 'mediasquad.marketing',
+    'squadaiteam.com'          => 'squadaiteam.com',
+    'www.squadaiteam.com'      => 'squadaiteam.com',
+];
+if ($path === '/robots.txt') {
+    header('Content-Type: text/plain; charset=UTF-8');
+    if (isset($publicHosts[$host])) {
+        echo "User-agent: *\nAllow: /\n\nSitemap: https://" . $publicHosts[$host] . "/sitemap.xml\n";
+    } else {
+        echo "User-agent: *\nDisallow: /\n";
+    }
+    exit;
+}
+if ($path === '/sitemap.xml') {
+    if (!isset($publicHosts[$host])) {
+        http_response_code(404);
+        header('Content-Type: text/plain; charset=UTF-8');
+        echo "Not found.\n";
+        exit;
+    }
+    $canonical = $publicHosts[$host];
+    $isSquad = $canonical === 'squadaiteam.com';
+    $urls = [['loc' => '/', 'lastmod' => null]];
+    if ($isSquad) {
+        $urls[] = ['loc' => '/calculator', 'lastmod' => null];
+    }
+    $urls[] = ['loc' => '/blog', 'lastmod' => null];
+    foreach (blog_posts($isSquad ? 'squad' : 'work') as $post) {
+        $urls[] = [
+            'loc' => '/blog/' . (string)($post['slug'] ?? ''),
+            'lastmod' => isset($post['date']) ? (string)$post['date'] : null,
+        ];
+    }
+    header('Content-Type: application/xml; charset=UTF-8');
+    echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    foreach ($urls as $u) {
+        echo '  <url><loc>https://' . e($canonical . $u['loc']) . '</loc>';
+        if ($u['lastmod'] !== null && $u['lastmod'] !== '') {
+            echo '<lastmod>' . e($u['lastmod']) . '</lastmod>';
+        }
+        echo "</url>\n";
+    }
+    echo "</urlset>\n";
+    exit;
+}
+
 // ---------------------------------------------------------------- Squad AI
 if ($host === 'squadaiteam.com' || $host === 'www.squadaiteam.com') {
     if ($method === 'POST' && $path === '/') {
@@ -123,9 +175,9 @@ if ($host === 'proposals.mediasquad.marketing') {
     exit;
 }
 
-// ------------------------------------------------- Media Squad preview (work.)
-// work.mediasquad.marketing AND every other host (incl. the cloudwaysapps.com
-// default URL) show the 2027 site preview so staging review works anywhere.
+// ------------------------------------------------------- Media Squad site
+// mediasquad.marketing (live since Dec 12, 2026), work.mediasquad.marketing
+// (preview), and every other host (incl. the cloudwaysapps.com default URL).
 if ($path === '/blog') {
     render('blog_index', ['site' => 'work', 'posts' => blog_posts('work')]);
     exit;
@@ -139,4 +191,12 @@ if (preg_match('#^/blog/([A-Za-z0-9_-]+)$#', $path, $m)) {
     render('notfound', ['message' => 'That post is not on the Media Squad blog.'], 404);
     exit;
 }
-render('work_home');
+if ($path === '/' || $path === '') {
+    render('work_home');
+    exit;
+}
+// Old WordPress URLs (44 pages pre-Dec 2026) and anything else unknown:
+// send visitors to the homepage instead of serving a duplicate homepage
+// with a 200 at every address.
+header('Location: /', true, 301);
+exit;
