@@ -12,7 +12,7 @@ $levels = [
 ];
 ?>
 <section class="hero">
-  <span class="badge preview">Preview — this site replaces mediasquad.marketing at go-live</span>
+  <?php if (empty($__isPublic)): ?><span class="badge preview">Preview — this site replaces mediasquad.marketing at go-live</span><?php endif; ?>
   <h1>Fractional CMO, <span class="grad-text">first</span></h1>
   <p class="sub">Media Squad is a full-stack marketing practice — technical, digital and creative — led by Amy Oman, 28+ years in marketing. The flagship offer is Fractional CMO leadership; everything else plugs into it.</p>
   <p><a class="btn grad" href="<?= e(config()['booking_url']) ?>">Book a Google Meet</a> <a class="btn ghost" href="https://squadaiteam.com">Meet Squad AI — our AI practice</a></p>
