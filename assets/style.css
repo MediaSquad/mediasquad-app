@@ -276,4 +276,6 @@ ul.clean li { padding: 6px 0; border-bottom: 1px solid var(--card-border); }
 ul.clean li:last-child { border-bottom: 0; }
 .not-included { color: #8a2432; }
 
-.portrait { width: 100%; max-height: 340px; object-fit: cover; object-position: top; border-radius: 14px; display: block; margin-bottom: 14px; }
+.cmo-card { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+.cmo-bio { flex: 1 1 340px; }
+.portrait { width: 300px; max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; border-radius: 14px; display: block; flex: 0 0 auto; }

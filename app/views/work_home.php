@@ -107,11 +107,13 @@ $book = e(config()['booking_url']);
   <h2>Fractional CMO — <span class="grad-text">a marketing leader in the room, not another vendor</span></h2>
   <hr class="rule">
   <div class="grid tight">
-    <div class="card glass">
+    <div class="card glass cmo-card">
       <img class="portrait" src="/amy-oman.php" alt="Amy Oman, Founder & Fractional CMO of Media Squad Marketing">
+      <div class="cmo-bio">
       <h3>Amy Oman</h3>
       <p><strong>Founder &amp; Fractional CMO, Media Squad Marketing</strong></p>
       <p>28+ years in marketing, 10+ years running Media Squad. Full-stack across creative, digital and technical — the leader in the room is the person who built the squad.</p>
+      </div>
     </div>
   </div>
   <div class="grid">
