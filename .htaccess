@@ -1,0 +1,25 @@
+# Media Squad App — route everything through the front controller.
+# Cloudways "Lightning Stack" serves PHP apps via Apache-compatible rules
+# at the app level. If .htaccess is ever ignored (pure nginx front), use the
+# router fallback described in README-DEPLOY.md.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Let real static files (CSS, images) be served directly.
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    # Everything else → index.php
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# Never serve the app/ or data directories if they are ever mis-placed
+# under the web root.
+<IfModule mod_authz_core.c>
+    <FilesMatch "^(config\.php|.*\.jsonl)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+Options -Indexes
