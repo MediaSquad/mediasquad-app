@@ -375,7 +375,6 @@ $book = e(config()['booking_url']);
     <span>Banner Team of Compass</span>
     <span>Empire Plumbing</span>
     <span>Pamplemousse on the Bay</span>
-    <span>Cone Amore (formerly I Scream Gelato, Plano)</span>
     <span>Founders &amp; service brands</span>
   </div>
   <div class="grid">
