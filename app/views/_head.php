@@ -10,6 +10,15 @@ $__canonicalPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($title ?? 'Media Squad') ?></title>
+<?php if (!empty($metaDescription)): ?><meta name="description" content="<?= e($metaDescription) ?>">
+<?php endif; ?>
+<?php if (!empty($ogTitle)): ?><meta property="og:title" content="<?= e($ogTitle) ?>">
+<?php endif; ?>
+<?php if (!empty($ogDescription)): ?><meta property="og:description" content="<?= e($ogDescription) ?>">
+<?php endif; ?>
+<?php if (!empty($ogImage)): ?><meta property="og:image" content="<?= e($ogImage) ?>">
+<meta property="og:type" content="article">
+<?php endif; ?>
 <meta name="robots" content="<?= $__isPublic ? 'index, follow' : 'noindex, nofollow' ?>">
 <?php if ($__isPublic): ?><link rel="canonical" href="https://<?= e($__canonicalHost . $__canonicalPath) ?>"><?php endif; ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
