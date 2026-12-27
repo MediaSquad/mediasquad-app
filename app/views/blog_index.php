@@ -25,6 +25,9 @@ require __DIR__ . '/_head.php';
     <?php foreach ($posts as $p): ?>
     <div class="card">
       <p class="small"><?= e(date('F j, Y', strtotime((string)($p['date'] ?? '')) ?: time())) ?></p>
+<?php if (!empty($p['image'])): ?>
+      <p><a href="/blog/<?= e((string)($p['slug'] ?? '')) ?>"><img src="<?= e((string)$p['image']) ?>" alt="<?= e((string)($p['image_alt'] ?? '')) ?>" title="<?= e((string)($p['image_title'] ?? '')) ?>" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--card-border)"></a></p>
+<?php endif; ?>
       <h3><a href="/blog/<?= e((string)($p['slug'] ?? '')) ?>"><?= e((string)($p['title'] ?? '')) ?></a></h3>
       <p><?= e((string)($p['excerpt'] ?? '')) ?></p>
       <p><a href="/blog/<?= e((string)($p['slug'] ?? '')) ?>">Read more →</a></p>
